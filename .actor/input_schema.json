@@ -1,0 +1,125 @@
+{
+    "title": "Podcast RSS Sponsor, Owner Email & Activity Auditor Input",
+    "description": "Provide direct RSS feed URLs, Apple iTunes search queries, or Apple Podcast IDs/URLs. Runs without a headless browser using pure RSS XML, Apple iTunes API, and async DNS MX verification.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "rssUrls": {
+            "title": "Podcast RSS Feed URLs",
+            "type": "array",
+            "description": "Direct podcast RSS XML feed URLs to audit. Supports standard RSS 2.0 and Apple Podcasts feeds.",
+            "editor": "stringList",
+            "prefill": [
+                "https://feeds.megaphone.fm/hubermanlab",
+                "https://feeds.simplecast.com/dHoohVNH",
+                "https://feeds.megaphone.fm/HS2300184645"
+            ]
+        },
+        "searchQueries": {
+            "title": "Apple iTunes Search Queries",
+            "type": "array",
+            "description": "Optional keywords to auto-discover podcasts and their official RSS feedUrl via the free Apple iTunes Search API (e.g. 'B2B SaaS marketing', 'ecommerce founders').",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "applePodcastIds": {
+            "title": "Apple Podcast IDs or URLs",
+            "type": "array",
+            "description": "Optional Apple Podcast numeric IDs (e.g. '1545953110') or full podcasts.apple.com URLs resolved via the Apple iTunes Lookup API.",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "outreachPersona": {
+            "title": "Outreach Scoring Persona",
+            "type": "string",
+            "description": "Tailors the 0-100 outreachScore and factual English outreachHook to your B2B workflow.",
+            "editor": "select",
+            "default": "podcast_sponsor_buyer",
+            "enum": [
+                "podcast_sponsor_buyer",
+                "podcast_guest_booking",
+                "podcast_production_agency",
+                "general"
+            ],
+            "enumTitles": [
+                "Podcast Sponsor Buyer / Brand Media Buyer",
+                "Podcast Guest Booking Agency / PR",
+                "Podcast Production & Monetization Agency",
+                "General Podcast Outreach"
+            ]
+        },
+        "episodesToAnalyze": {
+            "title": "Recent Episodes to Analyze for Sponsors",
+            "type": "integer",
+            "description": "Number of latest episodes whose show notes and links are scanned for sponsor mentions, brand domains, and promo codes (1-30).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 30
+        },
+        "checkEmailMx": {
+            "title": "Verify Owner Email DNS MX Records",
+            "type": "boolean",
+            "description": "Run async DNS MX lookups on extracted <itunes:owner> email domains after filtering out hosting placeholder emails.",
+            "default": true
+        },
+        "onlyActiveShows": {
+            "title": "Only Output Active Shows",
+            "type": "boolean",
+            "description": "When enabled, only ACTIVE_WEEKLY and ACTIVE_MONTHLY shows are pushed to the dataset and charged.",
+            "default": false
+        },
+        "onlyWithVerifiedEmail": {
+            "title": "Only Output Shows with Verified Owner Email",
+            "type": "boolean",
+            "description": "When enabled, excludes shows with missing, hosting-placeholder, or unverified owner emails (excluded shows are not charged).",
+            "default": false
+        },
+        "minOutreachScore": {
+            "title": "Minimum Outreach Score Filter (0-100)",
+            "type": "integer",
+            "description": "Only push and charge shows scoring at or above this threshold.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 100
+        },
+        "itunesResultsPerQuery": {
+            "title": "iTunes Results Per Search Query",
+            "type": "integer",
+            "description": "Maximum number of podcasts fetched per keyword in searchQueries (1-100).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "itunesCountry": {
+            "title": "iTunes Storefront Country Code",
+            "type": "string",
+            "description": "Two-letter ISO country code for Apple iTunes Search API (e.g. US, GB, CA, AU).",
+            "editor": "textfield",
+            "default": "US"
+        },
+        "maxShows": {
+            "title": "Max Shows to Audit",
+            "type": "integer",
+            "description": "Hard cap on total unique RSS feeds audited in a single run (1-1000).",
+            "default": 200,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrent RSS Requests",
+            "type": "integer",
+            "description": "Concurrent HTTP/2 RSS XML fetches (1-25).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 25
+        },
+        "requestTimeoutSecs": {
+            "title": "HTTP Timeout (Seconds)",
+            "type": "integer",
+            "description": "Per-feed HTTP request timeout in seconds (5-45).",
+            "default": 15,
+            "minimum": 5,
+            "maximum": 45
+        }
+    }
+}

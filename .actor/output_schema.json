@@ -1,0 +1,18 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Podcast RSS Sponsor & Activity Auditor Output",
+    "description": "Flat, Clay-ready podcast sponsorship, owner email verification, hosting provider, and publishing cadence audit records, plus a run summary JSON.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Podcast Sponsor Audit Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary Metrics",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

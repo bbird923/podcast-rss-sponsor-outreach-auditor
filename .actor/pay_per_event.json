@@ -1,0 +1,7 @@
+{
+    "podcast-audited": {
+        "eventTitle": "Podcast RSS Audited",
+        "eventDescription": "Charged once per successfully parsed podcast RSS feed that passes all user filters and is written to the output dataset.",
+        "eventPriceUsd": 0.004
+    }
+}

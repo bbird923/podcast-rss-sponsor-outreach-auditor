@@ -1,0 +1,123 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "showTitle": { "type": "string" },
+            "feedUrl": { "type": "string" },
+            "finalFeedUrl": { "type": "string" },
+            "websiteUrl": { "type": "string" },
+            "source": { "type": "string" },
+            "status": { "type": "string" },
+            "errorMessage": { "type": "string" },
+            "outreachPersona": { "type": "string" },
+            "outreachScore": { "type": "integer" },
+            "outreachTier": { "type": "string" },
+            "outreachHook": { "type": "string" },
+            "monetizationSignals": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "activityStatus": { "type": "string" },
+            "totalEpisodes": { "type": "integer" },
+            "lastEpisodeDate": { "type": "string" },
+            "daysSinceLastEpisode": { "type": ["integer", "null"] },
+            "episodesLast30Days": { "type": "integer" },
+            "episodesLast90Days": { "type": "integer" },
+            "avgCadenceDays": { "type": ["number", "null"] },
+            "avgDurationMinutes": { "type": ["number", "null"] },
+            "ownerEmail": { "type": "string" },
+            "rawOwnerEmail": { "type": "string" },
+            "ownerName": { "type": "string" },
+            "author": { "type": "string" },
+            "emailDomain": { "type": "string" },
+            "emailVerified": { "type": "boolean" },
+            "hasMxRecord": { "type": ["boolean", "null"] },
+            "isPlaceholderEmail": { "type": "boolean" },
+            "placeholderReason": { "type": "string" },
+            "hostingProvider": { "type": "string" },
+            "generator": { "type": "string" },
+            "primaryCategory": { "type": "string" },
+            "categories": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "language": { "type": "string" },
+            "explicit": { "type": ["boolean", "null"] },
+            "monetizationMaturity": { "type": "string" },
+            "analyzedEpisodesCount": { "type": "integer" },
+            "sponsoredEpisodesCount": { "type": "integer" },
+            "sponsoredEpisodesRatioPct": { "type": "number" },
+            "sponsorDomains": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "promoCodes": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "hasDynamicAdInsertion": { "type": "boolean" },
+            "adNetworksDetected": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "trackingPrefixesDetected": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "fundingUrls": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "applePodcastId": { "type": "string" },
+            "applePodcastUrl": { "type": "string" },
+            "auditedAt": { "type": "string" }
+        },
+        "required": ["showTitle", "feedUrl", "status", "outreachScore", "activityStatus"]
+    },
+    "views": {
+        "overview": {
+            "title": "Podcast Sponsor & Outreach Overview",
+            "transformation": {
+                "fields": [
+                    "showTitle",
+                    "outreachScore",
+                    "outreachTier",
+                    "activityStatus",
+                    "ownerEmail",
+                    "emailVerified",
+                    "hostingProvider",
+                    "monetizationMaturity",
+                    "sponsoredEpisodesRatioPct",
+                    "sponsorDomains",
+                    "promoCodes",
+                    "adNetworksDetected",
+                    "episodesLast30Days",
+                    "avgDurationMinutes",
+                    "outreachHook"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "showTitle": { "label": "Podcast", "format": "text" },
+                    "outreachScore": { "label": "Score", "format": "number" },
+                    "outreachTier": { "label": "Tier", "format": "text" },
+                    "activityStatus": { "label": "Activity", "format": "text" },
+                    "ownerEmail": { "label": "Owner Email", "format": "text" },
+                    "emailVerified": { "label": "MX Verified", "format": "boolean" },
+                    "hostingProvider": { "label": "Host", "format": "text" },
+                    "monetizationMaturity": { "label": "Monetization", "format": "text" },
+                    "sponsoredEpisodesRatioPct": { "label": "Sponsored %", "format": "number" },
+                    "sponsorDomains": { "label": "Sponsor Domains", "format": "array" },
+                    "promoCodes": { "label": "Promo Codes", "format": "array" },
+                    "adNetworksDetected": { "label": "DAI Ad Networks", "format": "array" },
+                    "episodesLast30Days": { "label": "Ep (30d)", "format": "number" },
+                    "avgDurationMinutes": { "label": "Avg Min", "format": "number" },
+                    "outreachHook": { "label": "Outreach Hook", "format": "text" }
+                }
+            }
+        }
+    }
+}

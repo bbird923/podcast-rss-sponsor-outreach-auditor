@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "podcast-rss-sponsor-outreach-auditor",
+    "title": "Podcast RSS Sponsor, Owner Email & Activity Auditor (Clay, n8n & MCP Ready)",
+    "description": "Audit podcast RSS feeds or discover shows via Apple iTunes API to extract MX-verified owner emails, 25+ hosting providers, publishing cadence, active sponsors, promo codes, DAI ad networks, and factual outreach hooks.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile"
+}
